@@ -56,3 +56,10 @@ fun runTest(action: () -> Unit): TestStatus {
         TestStatus.BROKEN
     }
 }
+
+//4
+
+fun findPlanet(predicate: (Planet) -> Boolean): Planet {
+    return Planet.entries.firstOrNull(predicate)
+        ?: throw NoSuchElementException("Не найдено ни одной планеты, удовлетворяющей условию")
+}
